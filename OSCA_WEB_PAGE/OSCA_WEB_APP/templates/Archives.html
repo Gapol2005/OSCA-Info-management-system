@@ -1,0 +1,156 @@
+{% extends '__main.html' %}
+
+
+{% block content %}
+{%load static%} 
+        <link rel="stylesheet" href="{% static 'Archives.css' %}">
+        <link rel="stylesheet" href="{% static 'styles.css' %}">
+<body>
+        <main class="main-content">
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Content Header -->
+                <div class="content-header">
+                    <h2>Archive</h2>
+                    <p>Complete history of all senior citizens records and activities</p>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="search-filter-section">
+                    <div style="display: flex; align-items: center;">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" placeholder="Search by name">
+                        </div>
+                        <button class="refresh-btn">🔄</button>
+                    </div>
+                    <button class="export-btn">📊 Export to Excel</button>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="filter-buttons">
+                    <button class="filter-btn active">All Records</button>
+                    <button class="filter-btn">With Complaints</button>
+                    <button class="filter-btn">Deceased</button>
+                    <button class="filter-btn">Recently Updated</button>
+                </div>
+
+                <!-- Table -->
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Barangay</th>
+                                <th>Registration Date</th>
+                                <th>Status</th>
+                                <th>Last Updated</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Tetuan</td>
+                                <td>Oct. 3, 2025</td>
+                                <td><span class="status-active">Active</span></td>
+                                <td>Oct. 3, 2025 2:30 PM</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>110010</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Tetuan</td>
+                                <td>Oct. 3, 2025</td>
+                                <td><span class="status-deceased">Deceased</span></td>
+                                <td>Oct. 3, 2025 2:30 PM</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>210101</td>
+                                <td>Rey Flores</td>
+                                <td>Tetuan</td>
+                                <td>Oct. 3, 2025</td>
+                                <td><span class="status-active">Active</span></td>
+                                <td>Oct. 3, 2025 2:30 PM</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>212102</td>
+                                <td>Rey Flores</td>
+                                <td>Tetuan</td>
+                                <td>Oct. 3, 2025</td>
+                                <td><span class="status-active">Active</span></td>
+                                <td>Oct. 3, 2025 2:30 PM</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>586953</td>
+                                <td>Rey Flores</td>
+                                <td>Tetuan</td>
+                                <td>Oct. 3, 2025</td>
+                                <td><span class="status-deceased">Deceased</span></td>
+                                <td>Oct. 3, 2025 2:30 PM</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Rey Flores</td>
+                                <td>Tetuan</td>
+                                <td>Oct. 3, 2025</td>
+                                <td><span class="status-active">Active</span></td>
+                                <td>Oct. 3, 2025 2:30 PM</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Draft Example</td>
+                                <td>Tetuan</td>
+                                <td>Oct. 3, 2025</td>
+                                <td><span class="status-active">Active</span></td>
+                                <td>Oct. 3, 2025 2:30 PM</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Rey Flores</td>
+                                <td>Tetuan</td>
+                                <td>Oct. 3, 2025</td>
+                                <td><span class="status-deceased">Deceased</span></td>
+                                <td>Oct. 3, 2025 2:30 PM</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Rey Flores</td>
+                                <td>Tetuan</td>
+                                <td>Oct. 3, 2025</td>
+                                <td><span class="status-active">Active</span></td>
+                                <td>Oct. 3, 2025 2:30 PM</td>
+                                <td><button class="view-btn">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-section">
+                    <div class="pagination-info">Showing 1 to 7 of 135 Records</div>
+                    <div class="pagination-controls">
+                        <button class="pagination-btn">« Previous</button>
+                        <button class="pagination-btn">1</button>
+                        <button class="pagination-btn">2</button>
+                        <button class="pagination-btn">3</button>
+                        <button class="pagination-btn dots">...</button>
+                        <button class="pagination-btn">7</button>
+                        <button class="pagination-btn">Next »</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</body>
+{% endblock content %}

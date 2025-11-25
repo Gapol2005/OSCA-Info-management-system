@@ -1,0 +1,205 @@
+{% extends '__main.html' %}
+
+
+{% block content %}
+{%load static%} 
+        <link rel="stylesheet" href="{% static 'Complaints.css' %}">
+
+<body>
+   
+        <div class="content">
+            <!-- Complaint Category Section -->
+            <section class="complaint-category">
+                <h1 class="section-title">Complaint Category</h1>
+                <p class="section-subtitle">File a Complaint for the Seniors</p>
+                <div class="button-group">
+                    <button class="btn btn-primary" href="">File Complaint</button>
+                    <button class="btn btn-primary">Complaint Report</button>
+                </div>
+            </section>
+
+            <!-- Complaint List Section -->
+            <section class="complaint-list">
+                <h2 class="section-title">Complaint List</h2>
+                
+                <div class="list-header">
+                    <div class="search-box">
+                        <input type="text" class="search-input" placeholder="Search by name or ID number">
+                        <button class="refresh-btn">🔄</button>
+                    </div>
+                    <button class="export-btn">📊 Export to Excel</button>
+                </div>
+
+                <div class="quick-filters">
+                    <strong>Quick Filters:</strong>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>OSCA ID</th>
+                                <th>Name <span class="sort-icon">⬍</span></th>
+                                <th>Violator <span class="sort-icon">⬍</span></th>
+                                <th>Date Filed <span class="sort-icon">⬍</span></th>
+                                <th>Status <span class="sort-icon">⬍</span></th>
+                                <th>Track Complaint</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <span class="pagination-info">Showing 1 to 7 of 135 Applications</span>
+                    <button class="pagination-btn">⟨ Previous</button>
+                    <button class="pagination-btn current">1</button>
+                    <button class="pagination-btn">2</button>
+                    <button class="pagination-btn">3</button>
+                    <button class="pagination-btn">...</button>
+                    <button class="pagination-btn">7</button>
+                    <button class="pagination-btn">Next ⟩</button>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+{% endblock content %}

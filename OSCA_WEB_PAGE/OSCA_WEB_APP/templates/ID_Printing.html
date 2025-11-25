@@ -1,0 +1,134 @@
+{% extends '__main.html' %}
+
+
+{% block content %}
+{%load static%} 
+        <link rel="stylesheet" href="{% static 'ID_Printing.css' %}">
+        <link rel="stylesheet" href="{% static 'styles.css' %}">
+
+<body>
+   
+        <div class="content">
+            <!-- Content Header -->
+            <div class="content-header">
+                <h2>ID Printing</h2>
+                <p>Print Senior Citizen's ID</p>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search by name or ID number">
+                </div>
+                <button class="refresh-btn">🔄</button>
+                <button class="export-btn">📊 Export to Excel</button>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Barangay</th>
+                            <th>Field Office</th>
+                            <th>Date Registered</th>
+                            <th>Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Sofia Santos</td>
+                            <td>Tetuan</td>
+                            <td>Field 7</td>
+                            <td>Oct. 3, 2025</td>
+                            <td>New ID</td>
+                            <td><button class="print-btn">Print</button></td>
+                        </tr>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                            <td>Tetuan</td>
+                            <td>Field 7</td>
+                            <td>Oct. 3, 2025</td>
+                            <td>Renewal</td>
+                            <td><button class="print-btn">Print</button></td>
+                        </tr>
+                        <tr>
+                            <td>Maria Ozawa</td>
+                            <td>Tetuan</td>
+                            <td>OSCA main</td>
+                            <td>Oct. 3, 2025</td>
+                            <td>Lost</td>
+                            <td><button class="print-btn">Print</button></td>
+                        </tr>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                            <td>Tetuan</td>
+                            <td>Field 1</td>
+                            <td>Oct. 3, 2025</td>
+                            <td>Damaged</td>
+                            <td><button class="print-btn">Print</button></td>
+                        </tr>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                            <td>Tetuan</td>
+                            <td>Field 2</td>
+                            <td>Oct. 3, 2025</td>
+                            <td>Damaged</td>
+                            <td><button class="print-btn">Print</button></td>
+                        </tr>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                            <td>Tetuan</td>
+                            <td>Field 3</td>
+                            <td>Oct. 3, 2025</td>
+                            <td>New ID</td>
+                            <td><button class="print-btn">Print</button></td>
+                        </tr>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                            <td>Tetuan</td>
+                            <td>Field 3</td>
+                            <td>Oct. 3, 2025</td>
+                            <td>Lost</td>
+                            <td><button class="print-btn">Print</button></td>
+                        </tr>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                            <td>Tetuan</td>
+                            <td>Field 7</td>
+                            <td>Oct. 3, 2025</td>
+                            <td>Lost</td>
+                            <td><button class="print-btn">Print</button></td>
+                        </tr>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                            <td>Tetuan</td>
+                            <td>Field 5</td>
+                            <td>Oct. 3, 2025</td>
+                            <td>Lost</td>
+                            <td><button class="print-btn">Print</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <span class="pagination-info">Showing 1 to 7 of 135 Applications</span>
+                    <div class="pagination-controls">
+                        <button class="pagination-btn">← Previous</button>
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn">2</button>
+                        <button class="pagination-btn">3</button>
+                        <span class="ellipsis">...</span>
+                        <button class="pagination-btn">57</button>
+                        <button class="pagination-btn">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+{% endblock content%}

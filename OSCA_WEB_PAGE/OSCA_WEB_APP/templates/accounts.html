@@ -1,0 +1,167 @@
+{% extends '__main.html' %}
+
+
+{% block content %}
+{%load static%} 
+        <link rel="stylesheet" href="{% static 'accounts.css' %}">
+        <link rel="stylesheet" href="{% static 'styles.css' %}">
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Settings Header -->
+            <div class="settings-header">
+                <h2>Accounts Settings</h2>
+                <p>Manage Account Settings</p>
+                <button class="btn-primary" href='' >Add User</button>
+            </div>
+
+            <!-- User List -->
+            <div class="user-list-section">
+                <div class="list-header">
+                    <h3>User List</h3>
+                </div>
+
+                <div class="toolbar">
+                    <div style="display: flex; gap: 12px; align-items: center; flex: 1;">
+                        <div class="search-bar">
+                            <span>🔍</span>
+                            <input type="text" placeholder="Search By Name">
+                        </div>
+                        <div class="refresh-icon">🔄</div>
+                    </div>
+                    <button class="btn-secondary">Access Logs</button>
+                </div>
+
+                <div class="filters">
+                    <span class="filter-label">Quick Filters:</span>
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Admin</button>
+                    <button class="filter-btn">Employee</button>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Role <span class="sort-icon">⇅</span></th>
+                            <th>Date Created <span class="sort-icon">⇅</span></th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ahmadnur Jul</td>
+                            <td>Admin</td>
+                            <td>Oct. 3, 2025 2:30 PM</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn-view">View</button>
+                                    <div class="edit-icon">✏️</div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                            <td>Admin</td>
+                            <td>Oct. 3, 2025 2:30 PM</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn-view">View</button>
+                                    <div class="edit-icon">✏️</div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Maria Ozawa</td>
+                            <td>Social Worker</td>
+                            <td>Oct. 3, 2025 2:30 PM</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn-view">View</button>
+                                    <div class="edit-icon">✏️</div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                            <td>Social Worker</td>
+                            <td>Oct. 3, 2025 2:30 PM</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn-view">View</button>
+                                    <div class="edit-icon">✏️</div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                            <td>Social Worker</td>
+                            <td>Oct. 3, 2025 2:30 PM</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn-view">View</button>
+                                    <div class="edit-icon">✏️</div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                            <td>Social Worker</td>
+                            <td>Oct. 3, 2025 2:30 PM</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn-view">View</button>
+                                    <div class="edit-icon">✏️</div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                            <td>Social Worker</td>
+                            <td>Oct. 3, 2025 2:30 PM</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn-view">View</button>
+                                    <div class="edit-icon">✏️</div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                            <td>Social Worker</td>
+                            <td>Oct. 3, 2025 2:30 PM</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn-view">View</button>
+                                    <div class="edit-icon">✏️</div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                            <td>Social Worker</td>
+                            <td>Oct. 3, 2025 2:30 PM</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn-view">View</button>
+                                    <div class="edit-icon">✏️</div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="pagination">
+                    <button>« Previous</button>
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button>3</button>
+                    <button>3</button>
+                    <button>Next »</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+{% endblock content %}

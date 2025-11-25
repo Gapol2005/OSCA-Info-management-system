@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add User Account - OSCA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header */
+        .header {
+            background-color: white;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .header-text h1 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+
+        .header-text p {
+            font-size: 12px;
+            color: #666;
+            margin: 2px 0 0;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-info {
+            text-align: right;
+            font-size: 13px;
+        }
+
+        .user-info .username {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .user-info .role {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #999;
+        }
+
+        /* Main Content */
+        .content {
+            padding: 24px;
+        }
+
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 12px;
+        }
+
+        .title-row h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .osca-input {
+            width: 220px;
+        }
+
+        .osca-input input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #999;
+        }
+
+        /* Section Headers */
+        .section-header {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 12px 16px;
+            margin: 24px 0 16px 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e40af;
+            cursor: pointer;
+        }
+
+        /* Form Sections */
+        .form-section {
+            margin-bottom: 24px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-grid.two-col {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.three-col {
+            grid-column: span 1;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .required::after {
+            content: ' *';
+            color: #e53e3e;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.1);
+        }
+
+        /* Account Details Section */
+        .account-details {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+
+        .avatar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #ff6b35 0%, #004e89 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+            margin-bottom: 12px;
+            flex-shrink: 0;
+        }
+
+        .account-fields {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .account-fields .form-group:first-child {
+            grid-column: 1 / -1;
+        }
+
+        /* Permissions */
+        .permissions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .permission-box {
+            border: 1px solid #ddd;
+            border-radius: 2px;
+            padding: 12px;
+            background-color: #fafafa;
+        }
+
+        .permission-box-title {
+            background-color: #e8e8e8;
+            padding: 8px 12px;
+            margin: -12px -12px 12px -12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .permission-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .permission-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .permission-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .permission-item label {
+            font-size: 13px;
+            color: #333;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        /* Button */
+        .button-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .btn-create {
+            background-color: #003d82;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-create:hover {
+            background-color: #002d62;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .permissions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <div class="logo">i</div>
+                <div class="header-text">
+                    <h1>Zamboanga City OSCA</h1>
+                    <p>Office of Senior Citizens Affairs</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <div class="username">Space1000</div>
+                    <div class="role">Social Worker Coordinator</div>
+                </div>
+                <div class="user-avatar">👤</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Title Row -->
+            <div class="title-row">
+                <h2>Add User Account</h2>
+                <div class="osca-input">
+                    <input type="text" placeholder="Input Osca ID">
+                </div>
+            </div>
+
+            <!-- User Details Section -->
+            <div class="form-section">
+                <div class="section-header">User Details</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="required">First Name</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Middle Name</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Last Name</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Extension</label>
+                        <input type="text">
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="required">Position</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Sex</label>
+                        <select>
+                            <option>Select</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Mobile Number</label>
+                        <input type="text" placeholder="+63">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Details Section -->
+            <div class="form-section">
+                <div class="section-header">Account Details</div>
+                <div class="account-details">
+                    <div class="avatar-container">
+                        <div class="avatar">👨</div>
+                    </div>
+                    <div class="account-fields">
+                        <div class="form-group">
+                            <label class="required">Username</label>
+                            <input type="text">
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Password</label>
+                            <input type="password">
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Confirm Password</label>
+                            <input type="password">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Role and Permissions Section -->
+            <div class="form-section">
+                <div class="section-header">Role and Permissions</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="required">Role</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Type</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Location</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Field Office Handled</label>
+                        <input type="text">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="required" style="display: block; font-size: 13px; font-weight: 500; color: #333; margin-bottom: 12px;">Permissions</label>
+                    <div class="permissions-grid">
+                        <div class="permission-box">
+                            <div class="permission-box-title">
+                                <input type="checkbox" id="reg-module"> Registration Module
+                            </div>
+                            <div class="permission-items">
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-1">
+                                    <label for="perm-1">Manage Senior Citizen, Booklet and Slip</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-2">
+                                    <label for="perm-2">View Senior Citizen Profile</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-3">
+                                    <label for="perm-3">View Pending Request</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-4">
+                                    <label for="perm-4">Application Monitoring</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-5">
+                                    <label for="perm-5">Deceased Archiving</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-6">
+                                    <label for="perm-6">Generate Reports</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-7">
+                                    <label for="perm-7">Printing of ID</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="permission-box">
+                            <div class="permission-box-title">
+                                <input type="checkbox" id="comp-module"> Complaint Module
+                            </div>
+                            <div class="permission-items">
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-8">
+                                    <label for="perm-8">Manage Complaint</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-9">
+                                    <label for="perm-9">View Complaints</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-10">
+                                    <label for="perm-10">View Pending Cases</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-11">
+                                    <label for="perm-11">Compute for amount billable</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-12">
+                                    <label for="perm-12">Complaint Monitoring</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-13">
+                                    <label for="perm-13">Archiving</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-14">
+                                    <label for="perm-14">Generate Reports</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="permission-box">
+                            <div class="permission-box-title">
+                                <input type="checkbox" id="acc-module"> Account Module
+                            </div>
+                            <div class="permission-items">
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-15">
+                                    <label for="perm-15">Manage User Accounts</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-16">
+                                    <label for="perm-16">View Users Access Logs</label>
+                                </div>
+                                <div class="permission-item">
+                                    <input type="checkbox" id="perm-17">
+                                    <label for="perm-17">View Users Activity Logs</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Button -->
+            <div class="button-container">
+                <button class="btn-create">Create Account</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

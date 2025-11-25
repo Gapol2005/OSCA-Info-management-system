@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSCA - Complaint Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 230px;
+            background: linear-gradient(135deg, #1a1a7f 0%, #2d2da5 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .logo {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #1a1a7f;
+            font-size: 11px;
+        }
+
+        .sidebar-header span {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.3);
+            margin: 20px 0;
+        }
+
+        .nav-menu {
+            list-style: none;
+            flex: 1;
+        }
+
+        .nav-item {
+            padding: 12px 15px;
+            margin: 5px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-item.active {
+            text-decoration: underline;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .sidebar-footer {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 12px 15px;
+            margin-top: auto;
+        }
+
+        /* Main Content */
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .header-subtitle {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            text-align: right;
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .user-icon {
+            width: 36px;
+            height: 36px;
+            border: 2px solid #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-size: 20px;
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        /* Complaint Category Section */
+        .complaint-category {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #1a1a7f;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #131365;
+        }
+
+        /* Complaint List Section */
+        .complaint-list {
+            background: white;
+            padding: 30px;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-input {
+            border: 1px solid #d0d0d0;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            width: 320px;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #999;
+        }
+
+        .refresh-btn, .export-btn {
+            padding: 8px 15px;
+            border: 1px solid #d0d0d0;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            transition: all 0.3s;
+        }
+
+        .refresh-btn:hover, .export-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .quick-filters {
+            margin: 20px 0;
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th {
+            background: #f9f9f9;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            color: #333;
+            border-bottom: 2px solid #e0e0e0;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 13px;
+            color: #333;
+        }
+
+        tr:hover {
+            background: #fafafa;
+        }
+
+        .sort-icon {
+            display: inline-block;
+            margin-left: 5px;
+            font-size: 10px;
+            color: #999;
+        }
+
+        .status-badge {
+            background: #f0f0f0;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .btn-view-status {
+            padding: 6px 14px;
+            border: 1px solid #1a1a7f;
+            background: white;
+            color: #1a1a7f;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-view-status:hover {
+            background: #f5f5f5;
+        }
+
+        .action-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-link {
+            color: #1a1a7f;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .action-link:hover {
+            color: #131365;
+            text-decoration: underline;
+        }
+
+        .action-link.delete {
+            color: #d32f2f;
+        }
+
+        .action-link.delete:hover {
+            color: #b71c1c;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .pagination-info {
+            font-size: 13px;
+            color: #666;
+            margin-right: 20px;
+        }
+
+        .pagination-btn {
+            padding: 8px 12px;
+            border: 1px solid #d0d0d0;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            transition: all 0.3s;
+        }
+
+        .pagination-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .pagination-btn.current {
+            background: #1a1a7f;
+            color: white;
+            border-color: #1a1a7f;
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+   
+        <div class="content">
+            <!-- Complaint Category Section -->
+            <section class="complaint-category">
+                <h1 class="section-title">Complaint Category</h1>
+                <p class="section-subtitle">File a Complaint for the Seniors</p>
+                <div class="button-group">
+                    <button class="btn btn-primary">File Complaint</button>
+                    <button class="btn btn-primary">Complaint Report</button>
+                </div>
+            </section>
+
+            <!-- Complaint List Section -->
+            <section class="complaint-list">
+                <h2 class="section-title">Complaint List</h2>
+                
+                <div class="list-header">
+                    <div class="search-box">
+                        <input type="text" class="search-input" placeholder="Search by name or ID number">
+                        <button class="refresh-btn">🔄</button>
+                    </div>
+                    <button class="export-btn">📊 Export to Excel</button>
+                </div>
+
+                <div class="quick-filters">
+                    <strong>Quick Filters:</strong>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>OSCA ID</th>
+                                <th>Name <span class="sort-icon">⬍</span></th>
+                                <th>Violator <span class="sort-icon">⬍</span></th>
+                                <th>Date Filed <span class="sort-icon">⬍</span></th>
+                                <th>Status <span class="sort-icon">⬍</span></th>
+                                <th>Track Complaint</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>444444</td>
+                                <td>Ahmadnur Jul</td>
+                                <td>Rey Flores</td>
+                                <td>2025-10-06</td>
+                                <td><span class="status-badge">Submitted</span></td>
+                                <td><button class="btn-view-status">View Status</button></td>
+                                <td>
+                                    <div class="action-links">
+                                        <a class="action-link">View</a>
+                                        <a class="action-link">Edit</a>
+                                        <a class="action-link delete">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <span class="pagination-info">Showing 1 to 7 of 135 Applications</span>
+                    <button class="pagination-btn">⟨ Previous</button>
+                    <button class="pagination-btn current">1</button>
+                    <button class="pagination-btn">2</button>
+                    <button class="pagination-btn">3</button>
+                    <button class="pagination-btn">...</button>
+                    <button class="pagination-btn">7</button>
+                    <button class="pagination-btn">Next ⟩</button>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

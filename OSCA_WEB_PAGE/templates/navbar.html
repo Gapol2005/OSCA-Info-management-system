@@ -12,13 +12,14 @@
     </div>
     
     <nav class="nav-menu">
-      <a href="#" class="nav-item active">Dashboard</a>
-      <a href="#" class="nav-item">OSCA Registration</a>
-      <a href="#" class="nav-item">Registered List</a>
-      <a href="#" class="nav-item">Pending Request & Track</a>
-      <a href="#" class="nav-item">ID Released Records</a>
-      <a href="#" class="nav-item">Reports and Archive</a>
-      <a href="#" class="nav-item">Announcement</a>
-      <a href="#" class="nav-item">Complaints</a>
+      <nav class="nav-menu">
+        <a href="{% url 'dashboard' %}" class="nav-item">Dashboard</a>
+        <a href="{% url 'registration_category' %}" class="nav-item">Registered List</a>
+        <a href="{% url 'complaints' %}" class="nav-item">Complaints</a>
+        <a href="{% url 'id_printing' %}" class="nav-item">ID Printing</a>
+        <a href="{% url 'archives' %}" class="nav-item">Archives</a>
+        <a href="{% url 'announcements' %}" class="nav-item">Announcements</a>
+        <a href="{% url 'accounts' %}" class="nav-item">Accounts Settings</a>
+      </nav>
     </nav>
   </aside>

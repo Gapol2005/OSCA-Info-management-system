@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete History</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .modal {
+            background-color: #fff;
+            border-radius: 16px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0000ff;
+        }
+
+        .close-btn {
+            width: 32px;
+            height: 32px;
+            border: 2px solid #ccc;
+            background-color: transparent;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #666;
+        }
+
+        .close-btn:hover {
+            background-color: #f5f5f5;
+        }
+
+        .modal-content {
+            padding: 24px;
+        }
+
+        .profile-section {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4a7cb8, #5bb5e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .profile-badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background-color: #999;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .profile-info h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 4px;
+        }
+
+        .profile-info p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .profile-info p.member-since {
+            font-size: 12px;
+        }
+
+        .location-icon::before {
+            content: "📍";
+            margin-right: 4px;
+        }
+
+        .timeline-section h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0000ff;
+            margin-bottom: 8px;
+        }
+
+        .timeline-description {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 12px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #ddd;
+        }
+
+        .timeline-item {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -36px;
+            top: 4px;
+            width: 24px;
+            height: 24px;
+            background-color: #0066ff;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 2px #0066ff;
+        }
+
+        .timeline-date {
+            font-size: 12px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 8px;
+            position: absolute;
+            left: -36px;
+            top: 32px;
+            width: 60px;
+            text-align: center;
+        }
+
+        .timeline-card {
+            background-color: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 8px;
+        }
+
+        .timeline-card-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .timeline-icon {
+            width: 24px;
+            height: 24px;
+            background-color: #e8e8e8;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .timeline-card-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0000ff;
+        }
+
+        .timeline-card-details {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .timeline-card-details strong {
+            color: #000;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .status-approved {
+            color: #ff6b6b;
+        }
+
+        .status-claimed {
+            color: #27ae60;
+        }
+
+        .status-investigation {
+            color: #f39c12;
+        }
+
+        .complaint-btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 16px;
+            border: 2px solid #ff6b6b;
+            color: #ff6b6b;
+            background-color: transparent;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .complaint-btn:hover {
+            background-color: #ffe8e8;
+        }
+
+        .view-document-btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+            color: #666;
+            background-color: transparent;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .view-document-btn:hover {
+            background-color: #f5f5f5;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-top: 1px solid #f0f0f0;
+            gap: 12px;
+        }
+
+        .back-btn {
+            padding: 10px 24px;
+            border: 1px solid #999;
+            background-color: transparent;
+            color: #000;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #f5f5f5;
+        }
+
+        .pdf-btn {
+            padding: 10px 24px;
+            border: 1px solid #e74c3c;
+            background-color: transparent;
+            color: #e74c3c;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .pdf-btn:hover {
+            background-color: #ffebeb;
+        }
+
+        .pdf-icon {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="modal">
+        <div class="modal-header">
+            <h1 class="modal-title">Complete History</h1>
+            <button class="close-btn">✕</button>
+        </div>
+
+        <div class="modal-content">
+            <!-- Profile Section -->
+            <div class="profile-section">
+                <div class="profile-avatar">
+                    👤
+                    <div class="profile-badge">Deceased</div>
+                </div>
+                <div class="profile-info">
+                    <h3>AHMADMUR JUL</h3>
+                    <p>70 years old</p>
+                    <p class="location-icon">Tetuan, Zamboanga City</p>
+                    <p class="member-since">Member since: October 1, 2025</p>
+                </div>
+            </div>
+
+            <!-- Timeline Section -->
+            <div class="timeline-section">
+                <h4>Activity Timeline</h4>
+                <p class="timeline-description">Complete history of all records and activities</p>
+
+                <div class="timeline">
+                    <div class="timeline-line"></div>
+
+                    <!-- Timeline Item 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-date">October 1, 2025<br>2:30 PM</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-card-header">
+                                <div class="timeline-icon">📋</div>
+                                <div class="timeline-card-title">INITIAL REGISTRATION</div>
+                            </div>
+                            <div class="timeline-card-details">
+                                <strong>Date of Registration:</strong> October 1, 2025 2:30 PM<br>
+                                <strong>Initial Barangay:</strong> Tetuan<br>
+                                <strong>Registered by:</strong> Space1000 (Social Worker)<br>
+                                <strong>Status:</strong> <span class="status-approved">Verified and Approved</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-date">October 5, 2025<br>9:00 AM</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-card-header">
+                                <div class="timeline-icon">🆔</div>
+                                <div class="timeline-card-title">ID CARD PROCESSED</div>
+                            </div>
+                            <div class="timeline-card-details">
+                                <strong>ID Printed on:</strong> October 5, 2025 9:00 AM<br>
+                                <strong>ID Claimed on:</strong> October 7, 2025 2:30 PM<br>
+                                <strong>Printed by:</strong> Pedro Garcia (ID Officer)<br>
+                                <strong>Status:</strong> <span class="status-claimed">✓ Claimed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-date">October 15, 2025<br>2:30 PM</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-card-header">
+                                <div class="timeline-icon">☎️</div>
+                                <div class="timeline-card-title">CONTACT NUMBER UPDATED</div>
+                            </div>
+                            <div class="timeline-card-details">
+                                <strong>Updated on:</strong> October 15, 2025 10:45 AM<br>
+                                <strong>New Number:</strong> +639355905056<br>
+                                <strong>Previous Number:</strong> +639123456789<br>
+                                <strong>Updated by:</strong> Maria Santos (Barangay Staff)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 4 -->
+                    <div class="timeline-item">
+                        <div class="timeline-date">October 20, 2025<br>2:30 PM</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-card-header">
+                                <div class="timeline-icon">📁</div>
+                                <div class="timeline-card-title">COMPLAINT FILED</div>
+                            </div>
+                            <div class="timeline-card-details">
+                                <strong>Complaint ID:</strong> COMP-2025-1234<br>
+                                <strong>Filed on:</strong> October 20, 2025 11:30 AM<br>
+                                <strong>Type:</strong> Benefit Delay<br>
+                                <strong>Description:</strong> "Social pension not received for 2 months"<br>
+                                <strong>Status:</strong> <span class="status-investigation">🔶 Under Investigation</span><br>
+                                <strong>Assigned to:</strong> Ana Reyes (Complaints Officer)
+                            </div>
+                            <button class="complaint-btn">View Full Complaint Details</button>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 5 -->
+                    <div class="timeline-item">
+                        <div class="timeline-date">November 5, 2025<br>2:30 PM</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-card-header">
+                                <div class="timeline-icon">🏘️</div>
+                                <div class="timeline-card-title">BARANGAY TRANSFER</div>
+                            </div>
+                            <div class="timeline-card-details">
+                                <strong>Changed Barangay:</strong> From Tetuan to Pascuanca<br>
+                                <strong>Updated on:</strong> November 2, 2025 3:15 PM<br>
+                                <strong>Reason:</strong> Permanent relocation<br>
+                                <strong>Updated by:</strong> Juan Dela Cruz (Admin)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 6 -->
+                    <div class="timeline-item">
+                        <div class="timeline-date">December 15, 2025<br>2:30 PM</div>
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-card-header">
+                                <div class="timeline-icon">⚰️</div>
+                                <div class="timeline-card-title">DECEASED RECORD</div>
+                            </div>
+                            <div class="timeline-card-details">
+                                <strong>Date of Death:</strong> December 15, 2025<br>
+                                <strong>Reported by:</strong> Maria Jal (Daughter)<br>
+                                <strong>Reported on:</strong> December 16, 2025 8:00 AM<br>
+                                <strong>Record updated by:</strong> Rosa Torres (Admin)<br>
+                                <strong>Status changed to:</strong> Deceased - Account Deactivated<br>
+                                <strong>Death Certificate:</strong>
+                            </div>
+                            <button class="view-document-btn">View Document</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="back-btn">Back to list</button>
+            <button class="pdf-btn">
+                <span class="pdf-icon">📄</span>
+                Download as PDF
+            </button>
+        </div>
+    </div>
+</body>
+</html>

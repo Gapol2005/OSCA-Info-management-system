@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Complaint - Zamboanga City OSCA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1e5a96;
+            --light-blue: #4a90e2;
+            --navy-blue: #0d3b66;
+            --border-gray: #d0d0d0;
+            --bg-gray: #f5f5f5;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --red-accent: #dc3545;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo {
+            width: 40px;
+            height: 40px;
+            background-color: var(--light-blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .header-title h1 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .header-title p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background-color: var(--bg-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 20px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 760px;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+
+        .form-header {
+            background-color: var(--white);
+            padding: 32px;
+            border-radius: 8px 8px 0 0;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .form-header h2 {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .form-content {
+            background-color: var(--white);
+            padding: 32px;
+        }
+
+        /* Form Sections */
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-gray);
+            padding-bottom: 12px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .required {
+            color: var(--red-accent);
+            margin-left: 2px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid var(--border-gray);
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--text-dark);
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--light-blue);
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group select,
+        .form-group textarea::placeholder {
+            color: var(--text-light);
+        }
+
+        .phone-input-wrapper {
+            display: flex;
+            gap: 0;
+        }
+
+        .phone-country {
+            width: 80px;
+            padding: 12px;
+            border: 1px solid var(--border-gray);
+            border-radius: 6px 0 0 6px;
+            background-color: var(--bg-gray);
+            font-size: 14px;
+            text-align: center;
+            border-right: none;
+        }
+
+        .phone-input-wrapper input {
+            flex: 1;
+            border-radius: 0 6px 6px 0;
+            border-left: none;
+        }
+
+        /* Radio Buttons */
+        .radio-group {
+            display: flex;
+            gap: 24px;
+            margin-top: 12px;
+            margin-bottom: 20px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary-blue);
+        }
+
+        .radio-option label {
+            cursor: pointer;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* File Upload Area */
+        .file-upload-area {
+            border: 2px dashed var(--border-gray);
+            border-radius: 8px;
+            padding: 40px 24px;
+            text-align: center;
+            background-color: var(--bg-gray);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--light-blue);
+            background-color: rgba(74, 144, 226, 0.05);
+        }
+
+        .file-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .file-upload-text {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        .choose-file-btn {
+            display: inline-block;
+            padding: 10px 24px;
+            border: 2px solid var(--primary-blue);
+            background-color: var(--white);
+            color: var(--primary-blue);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 12px;
+        }
+
+        .choose-file-btn:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .file-info {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        /* Textarea */
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .char-count {
+            font-size: 12px;
+            color: var(--text-light);
+            text-align: right;
+            margin-top: 4px;
+        }
+
+        /* Action Buttons */
+        .form-actions {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-gray);
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 32px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--text-dark);
+            border: 1px solid var(--border-gray);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-gray);
+        }
+
+        .btn-secondary.reset {
+            border-color: var(--border-gray);
+        }
+
+        .btn-tertiary {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            border: 1px solid var(--primary-blue);
+        }
+
+        .btn-tertiary:hover {
+            background-color: rgba(30, 90, 150, 0.05);
+        }
+
+        .btn-primary {
+            background-color: var(--navy-blue);
+            color: var(--white);
+            padding: 12px 40px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-blue);
+        }
+
+        .btn-primary::after {
+            content: " →";
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .container {
+                margin: 16px auto;
+            }
+
+            .form-header,
+            .form-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Form Header -->
+        <div class="form-header">
+            <h2>File Complaint</h2>
+            <p>Mag-file ng Reklamo para sa Senior Citizen</p>
+        </div>
+
+        <!-- Form Content -->
+        <div class="form-content">
+            <form id="complaintForm">
+                <!-- Senior Details Section -->
+                <div class="form-section">
+                    <div class="section-title">Senior Details</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>OSCA ID Number <span class="required">*</span></label>
+                            <input type="text" placeholder="Enter OSCA ID (e.g., ZC-2023-001234)" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Location <span class="required">*</span></label>
+                            <select required>
+                                <option value="">Select Field</option>
+                                <option>Barangay 1</option>
+                                <option>Barangay 2</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Violation Details Section -->
+                <div class="form-section">
+                    <div class="section-title">Violation Details</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date of Incident <span class="required">*</span></label>
+                            <input type="text" placeholder="dd / mm / yy" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Time of Incident <span class="required">*</span></label>
+                            <input type="text" placeholder="HH:MM AM/PM" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Violation <span class="required">*</span></label>
+                            <select required>
+                                <option value="">Please Select a Violation</option>
+                                <option>Verbal Abuse</option>
+                                <option>Physical Abuse</option>
+                                <option>Neglect</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Other details (optional)</label>
+                            <textarea placeholder="Please Specify"></textarea>
+                            <div class="char-count">0 / 500 characters</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Violator Details Section -->
+                <div class="form-section">
+                    <div class="section-title">Violator Details</div>
+                    <div class="form-group">
+                        <label>Violator Name <span class="required">*</span></label>
+                        <input type="text" placeholder="Enter name of person or establishment" required>
+                    </div>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="establishment" name="violator-type" value="establishment" checked>
+                            <label for="establishment">For Establishment</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="vehicle" name="violator-type" value="vehicle">
+                            <label for="vehicle">For Public Utility Vehicle</label>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Name of Establishment <span class="required">*</span></label>
+                            <input type="text" placeholder="Name of store, restaurant, hospital, etc." required>
+                        </div>
+                        <div class="form-group">
+                            <label>Other Details (optional)</label>
+                            <textarea placeholder="Additional information about the establishment."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number (optional)</label>
+                        <div class="phone-input-wrapper">
+                            <div class="phone-country">+63</div>
+                            <input type="tel" placeholder="+63 9XX-XXX-XXXX">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Details Section -->
+                <div class="form-section">
+                    <div class="section-title">Additional Details</div>
+                    <div class="form-group">
+                        <label>Attach Evidence (optional)</label>
+                        <div class="file-upload-area">
+                            <div class="file-icon">📎</div>
+                            <div class="file-upload-text">Drag and drop files here or click to browse</div>
+                            <button type="button" class="choose-file-btn">Choose File</button>
+                            <div class="file-info">JPG, PNG, PDF, DOC, DOCX Max file size: 10MB Multiple files allowed</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Witness/Additional Details (optional)</label>
+                        <textarea placeholder="Provide any additional details, witness information, or supporting statements"></textarea>
+                        <div class="char-count">0 / 1000 characters</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary">Cancel</button>
+                    <button type="button" class="btn btn-secondary reset">Reset Form</button>
+                    <button type="button" class="btn btn-tertiary">📝 Save Draft</button>
+                    <button type="submit" class="btn btn-primary">Submit to OSCA</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Character counter functionality
+        const textareas = document.querySelectorAll('textarea');
+        textareas.forEach(textarea => {
+            textarea.addEventListener('input', function() {
+                const maxLength = this.getAttribute('placeholder') === 'Please Specify' ? 500 : 1000;
+                const charCount = this.value.length;
+                const nextElement = this.nextElementSibling;
+                if (nextElement && nextElement.classList.contains('char-count')) {
+                    nextElement.textContent = `${charCount} / ${maxLength} characters`;
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('complaintForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Form submitted! This is a demo.');
+        });
+
+        // Reset Form button
+        document.querySelector('.btn.reset').addEventListener('click', function() {
+            document.getElementById('complaintForm').reset();
+            textareas.forEach(textarea => {
+                const nextElement = textarea.nextElementSibling;
+                if (nextElement && nextElement.classList.contains('char-count')) {
+                    const maxLength = textarea.getAttribute('placeholder') === 'Please Specify' ? 500 : 1000;
+                    nextElement.textContent = `0 / ${maxLength} characters`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
