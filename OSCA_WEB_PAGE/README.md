@@ -1,9 +1,56 @@
-OSCA WEBPAGE
+# OSCA Web Page
 
-notes:
--- "Templates" folder inside the OSCA_WEB_APP is the pages where as "Templates" outside is the mainframe of the whole system
--- IF you want to "python manage.py runserver" you have to first activate the virtual environment using "oscavenv/Scripts/Activate" on the terminal
--- IF you want to deactivate the virtual environment use the "oscavenv/Scripts/Deactivate" code on the terminal 
--- List the Changes in "Updates" folder before you commit the code and add a file and inside write the date and the updates made
--- Backup starts every saturday @12AM weekly so be sure to update your codes before then.
--- Update the lead programmer if there were some issues about the code immidiately if you can't resolve it
+This project is a web application designed to manage the Office for Senior Citizens Affairs (OSCA). It provides a platform for managing senior citizen data, handling complaints, making announcements, and printing IDs.
+
+## Features
+
+- **Dashboard:** A central hub for administrators to view key information and navigate the application.
+- **Registration:** Manage different categories of registration for senior citizens.
+- **Account Management:** Create, view, and manage user accounts with different permission levels.
+- **Announcements:** Create and display announcements for senior citizens.
+- **Archives:** Store and manage historical data and records.
+- **Complaints:** A system for lodging and tracking complaints.
+- **ID Printing:** A feature for printing official senior citizen identification cards.
+
+## Getting Started
+
+These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
+
+### Prerequisites
+
+- Python 3.x
+- Django 3.x
+
+### Installing
+
+1. **Clone the repository:**
+   ```sh
+   git clone https://github.com/your-username/OSCA_WEB_PAGE.git
+   ```
+2. **Navigate to the project directory:**
+   ```sh
+   cd OSCA_WEB_PAGE
+   ```
+3. **Install the required packages:**
+   > **Note:** There is no `requirements.txt` file, so you will need to install the dependencies manually. A good starting point would be:
+   ```sh
+   pip install Django
+   ```
+4. **Apply migrations:**
+   ```sh
+   python manage.py migrate
+   ```
+5. **Run the development server:**
+   ```sh
+   python manage.py runserver
+   ```
+   The application will be available at `http://127.0.0.1:8000/`.
+
+## Project Structure
+
+- `OSCA_WEB_APP/`: This is the core Django application, containing the models, views, and other logic for the OSCA system.
+- `OSCA_WEB_PAGE/`: The main Django project directory, which includes the project-level settings, URLs, and WSGI configuration.
+- `static/`: Contains all the static files such as CSS, JavaScript, and images.
+- `templates/`: Contains the HTML templates for the web pages.
+- `manage.py`: A command-line utility that lets you interact with this Django project in various ways.
+- `db.sqlite3`: The default SQLite database file.
